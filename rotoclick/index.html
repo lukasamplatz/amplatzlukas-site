@@ -58,6 +58,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 @media (max-width:680px){.fig2{grid-template-columns:1fr}}
 
 .ctab{width:100%;border-collapse:collapse;margin:18px 0 28px;font-size:13px}.ctab th,.ctab td{border:1px solid var(--g2);padding:10px 12px;text-align:center}.ctab th{background:var(--g1);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.ctab td:first-child,.ctab th:first-child{text-align:left}.ck{font-weight:700;font-size:15px}.ck.y{color:#1a7f37}.ck.n{color:#c62828}
+.swf{display:flex;align-items:stretch;border-bottom:1px solid var(--g2)}.swl{display:flex;align-items:center;padding:0 10px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--g4);white-space:nowrap}.swb{flex:1;padding:9px 6px;background:none;border:none;border-left:1px solid var(--g2);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--g4);cursor:pointer}.swb:hover{color:var(--black)}.swb.active{background:#1f5fae;color:#fff}.sw-hide{display:none!important}
 /* ── MOBILE ── */
 #mob-bar{display:none}
 @media(max-width:768px){
@@ -95,19 +96,21 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
       <button class="lbtn" onclick="setLang('it',this)">IT</button>
       <button class="lbtn" onclick="setLang('en',this)">EN</button>
     </div>
+    <div class="swf"><span class="swl" id="swl">Nur anzeigen</span><button class="swb" data-v="exo" onclick="setSw('exo')">Exocad</button><button class="swb" data-v="rcs" onclick="setSw('rcs')">RotoClick Studio</button></div>
     <nav id="nd">
       <div class="nsl">Inhalt</div>
       <button class="ni" onclick="go('home')">Übersicht</button>
       <div class="nsl">System</div>
       <button class="ni ns" onclick="go('cad')">Unterstützte CAD</button>
       <div class="nsl">Exocad</div>
-      <button class="ni ns" onclick="go('install')">Bibliotheken installieren</button>
+      <button class="ni ns" data-sw="exo" onclick="go('install')">Bibliotheken installieren</button>
       <div class="nsl">Key Clinic</div>
       <button class="ni ns" onclick="go('keyclinic')">Key Clinic Anleitung</button>
-      <button class="ni ns" onclick="go('artiregister')">Key Clinic in Exocad</button>
-      <button class="ni ns" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</button>
+      <button class="ni ns" data-sw="exo" onclick="go('artiregister')">Key Clinic in Exocad</button>
+      <button class="ni ns" data-sw="rcs" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</button>
       <div class="nsl">Key Lab</div>
-      <button class="ni ns" onclick="go('keylab')">Key Lab Anleitung</button>
+      <button class="ni ns" data-sw="exo" onclick="go('keylab')">Key Lab in Exocad</button>
+      <button class="ni ns" data-sw="rcs" onclick="go('klstudio')">Key Lab in RotoClick Studio</button>
       <button class="ni ns" onclick="go('kalibrierung')">Kalibrierung</button>
       <button class="ni ns" onclick="go('zubehoer')">Zubehör &amp; Downloads</button>
       <div class="nsl">Support</div>
@@ -119,13 +122,14 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
       <div class="nsl">Sistema</div>
       <button class="ni ns" onclick="go('cad')">CAD supportati</button>
       <div class="nsl">Exocad</div>
-      <button class="ni ns" onclick="go('install')">Installazione librerie</button>
+      <button class="ni ns" data-sw="exo" onclick="go('install')">Installazione librerie</button>
       <div class="nsl">Key Clinic</div>
       <button class="ni ns" onclick="go('keyclinic')">Guida Key Clinic</button>
-      <button class="ni ns" onclick="go('artiregister')">Key Clinic in Exocad</button>
-      <button class="ni ns" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</button>
+      <button class="ni ns" data-sw="exo" onclick="go('artiregister')">Key Clinic in Exocad</button>
+      <button class="ni ns" data-sw="rcs" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</button>
       <div class="nsl">Key Lab</div>
-      <button class="ni ns" onclick="go('keylab')">Guida Key Lab</button>
+      <button class="ni ns" data-sw="exo" onclick="go('keylab')">Key Lab in Exocad</button>
+      <button class="ni ns" data-sw="rcs" onclick="go('klstudio')">Key Lab in RotoClick Studio</button>
       <button class="ni ns" onclick="go('kalibrierung')">Calibrazione</button>
       <button class="ni ns" onclick="go('zubehoer')">Accessori &amp; Download</button>
       <div class="nsl">Supporto</div>
@@ -137,13 +141,14 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
       <div class="nsl">System</div>
       <button class="ni ns" onclick="go('cad')">Supported CAD</button>
       <div class="nsl">Exocad</div>
-      <button class="ni ns" onclick="go('install')">Installing the libraries</button>
+      <button class="ni ns" data-sw="exo" onclick="go('install')">Installing the libraries</button>
       <div class="nsl">Key Clinic</div>
       <button class="ni ns" onclick="go('keyclinic')">Key Clinic Guide</button>
-      <button class="ni ns" onclick="go('artiregister')">Key Clinic in Exocad</button>
-      <button class="ni ns" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</button>
+      <button class="ni ns" data-sw="exo" onclick="go('artiregister')">Key Clinic in Exocad</button>
+      <button class="ni ns" data-sw="rcs" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</button>
       <div class="nsl">Key Lab</div>
-      <button class="ni ns" onclick="go('keylab')">Key Lab Guide</button>
+      <button class="ni ns" data-sw="exo" onclick="go('keylab')">Key Lab in Exocad</button>
+      <button class="ni ns" data-sw="rcs" onclick="go('klstudio')">Key Lab in RotoClick Studio</button>
       <button class="ni ns" onclick="go('kalibrierung')">Calibration</button>
       <button class="ni ns" onclick="go('zubehoer')">Accessories &amp; Downloads</button>
       <div class="nsl">Support</div>
@@ -154,13 +159,13 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
   <div id="ct">
 
 <div class="pg" id="p-home-de"><p class="pr">RotoClick Model System</p><h1>Online Handbuch</h1><p class="ps">Alle Anleitungen für das RotoClick System — von der Bibliotheksinstallation bis zur Kalibrierung.</p><div class="fig"><img src="img_176.jpg" loading="lazy" alt="RotoClick Model System — Modelle 2U1L auf RotoClick-Platten"><p class="cap">RotoClick Model System — Modelle 2U1L auf RotoClick-Platten</p></div>
-<div class="hg"><div class="hc" onclick="go('cad')"><div class="hn">01</div><h3>Unterstützte CAD</h3><p>exocad, 3Shape und RotoClick Studio</p></div><div class="hc" onclick="go('install')"><div class="hn">02</div><h3>Exocad Bibliotheken</h3><p>Installation der RotoClick-Bibliotheken</p></div><div class="hc" onclick="go('keyclinic')"><div class="hn">03</div><h3>Key Clinic</h3><p>Digitalisierung des Gesichtsbogens</p></div><div class="hc" onclick="go('artiregister')"><div class="hn">04</div><h3>Key Clinic in Exocad</h3><p>Ausrichtung der Scans in Exocad</p></div><div class="hc" onclick="go('keylab')"><div class="hn">05</div><h3>Key Lab</h3><p>Übertragung der Modelle in den Artikulator</p></div><div class="hc" onclick="go('kalibrierung')"><div class="hn">06</div><h3>Kalibrierung</h3><p>Anpassung an andere Artikulatoren</p></div><div class="hc" onclick="go('zubehoer')"><div class="hn">07</div><h3>Zubehör &amp; Downloads</h3><p>Calibrator, Extractor und weitere Dateien</p></div><div class="hc" onclick="go('kontakt')"><div class="hn">08</div><h3>Kontakt &amp; Support</h3><p>DENTAG ITALIA SRL — info@dentag-italia.com</p></div></div></div>
+<div class="hg"><div class="hc" onclick="go('cad')"><div class="hn">01</div><h3>Unterstützte CAD</h3><p>exocad, 3Shape und RotoClick Studio</p></div><div class="hc" data-sw="exo" onclick="go('install')"><div class="hn">02</div><h3>Exocad Bibliotheken</h3><p>Installation der RotoClick-Bibliotheken</p></div><div class="hc" onclick="go('keyclinic')"><div class="hn">03</div><h3>Key Clinic</h3><p>Digitalisierung des Gesichtsbogens</p></div><div class="hc" data-sw="exo" onclick="go('artiregister')"><div class="hn">04</div><h3>Key Clinic in Exocad</h3><p>Ausrichtung der Scans in Exocad</p></div><div class="hc" data-sw="rcs" onclick="go('kcstudio')"><div class="hn">05</div><h3>Key Clinic in RotoClick Studio</h3><p>Gesichtsbogen-Ausrichtung in RotoClick Studio</p></div><div class="hc" data-sw="exo" onclick="go('keylab')"><div class="hn">06</div><h3>Key Lab in Exocad</h3><p>Übertragung der Modelle in den Artikulator</p></div><div class="hc" data-sw="rcs" onclick="go('klstudio')"><div class="hn">07</div><h3>Key Lab in RotoClick Studio</h3><p>Modelle erstellen in RotoClick Studio</p></div><div class="hc" onclick="go('kalibrierung')"><div class="hn">08</div><h3>Kalibrierung</h3><p>Anpassung an andere Artikulatoren</p></div><div class="hc" onclick="go('zubehoer')"><div class="hn">09</div><h3>Zubehör &amp; Downloads</h3><p>Calibrator, Extractor und weitere Dateien</p></div><div class="hc" onclick="go('kontakt')"><div class="hn">10</div><h3>Kontakt &amp; Support</h3><p>DENTAG ITALIA SRL — info@dentag-italia.com</p></div></div></div>
 
 <div class="pg" id="p-home-it"><p class="pr">RotoClick Model System</p><h1>Manuale Online</h1><p class="ps">Tutte le istruzioni per il sistema RotoClick — dall'installazione della libreria alla calibrazione.</p><div class="fig"><img src="img_176.jpg" loading="lazy" alt="RotoClick Model System — modelli 2U1L su piastre RotoClick"><p class="cap">RotoClick Model System — modelli 2U1L su piastre RotoClick</p></div>
-<div class="hg"><div class="hc" onclick="go('cad')"><div class="hn">01</div><h3>CAD supportati</h3><p>exocad, 3Shape e RotoClick Studio</p></div><div class="hc" onclick="go('install')"><div class="hn">02</div><h3>Librerie Exocad</h3><p>Installazione delle librerie RotoClick</p></div><div class="hc" onclick="go('keyclinic')"><div class="hn">03</div><h3>Key Clinic</h3><p>Digitalizzazione dell'arco facciale</p></div><div class="hc" onclick="go('artiregister')"><div class="hn">04</div><h3>Key Clinic in Exocad</h3><p>Allineamento delle scansioni in Exocad</p></div><div class="hc" onclick="go('keylab')"><div class="hn">05</div><h3>Key Lab</h3><p>Trasferimento dei modelli nell'articolatore</p></div><div class="hc" onclick="go('kalibrierung')"><div class="hn">06</div><h3>Calibrazione</h3><p>Adattamento ad altri articolatori</p></div><div class="hc" onclick="go('zubehoer')"><div class="hn">07</div><h3>Accessori &amp; Download</h3><p>Calibratore, estrattore e altri file</p></div><div class="hc" onclick="go('kontakt')"><div class="hn">08</div><h3>Contatto &amp; Supporto</h3><p>DENTAG ITALIA SRL — info@dentag-italia.com</p></div></div></div>
+<div class="hg"><div class="hc" onclick="go('cad')"><div class="hn">01</div><h3>CAD supportati</h3><p>exocad, 3Shape e RotoClick Studio</p></div><div class="hc" data-sw="exo" onclick="go('install')"><div class="hn">02</div><h3>Librerie Exocad</h3><p>Installazione delle librerie RotoClick</p></div><div class="hc" onclick="go('keyclinic')"><div class="hn">03</div><h3>Key Clinic</h3><p>Digitalizzazione dell'arco facciale</p></div><div class="hc" data-sw="exo" onclick="go('artiregister')"><div class="hn">04</div><h3>Key Clinic in Exocad</h3><p>Allineamento delle scansioni in Exocad</p></div><div class="hc" data-sw="rcs" onclick="go('kcstudio')"><div class="hn">05</div><h3>Key Clinic in RotoClick Studio</h3><p>Allineamento dell'arco facciale in RotoClick Studio</p></div><div class="hc" data-sw="exo" onclick="go('keylab')"><div class="hn">06</div><h3>Key Lab in Exocad</h3><p>Trasferimento dei modelli nell'articolatore</p></div><div class="hc" data-sw="rcs" onclick="go('klstudio')"><div class="hn">07</div><h3>Key Lab in RotoClick Studio</h3><p>Creazione dei modelli in RotoClick Studio</p></div><div class="hc" onclick="go('kalibrierung')"><div class="hn">08</div><h3>Calibrazione</h3><p>Adattamento ad altri articolatori</p></div><div class="hc" onclick="go('zubehoer')"><div class="hn">09</div><h3>Accessori &amp; Download</h3><p>Calibratore, estrattore e altri file</p></div><div class="hc" onclick="go('kontakt')"><div class="hn">10</div><h3>Contatto &amp; Supporto</h3><p>DENTAG ITALIA SRL — info@dentag-italia.com</p></div></div></div>
 
 <div class="pg" id="p-home-en"><p class="pr">RotoClick Model System</p><h1>Online Manual</h1><p class="ps">All instructions for the RotoClick System — from library installation to calibration.</p><div class="fig"><img src="img_176.jpg" loading="lazy" alt="RotoClick Model System — 2U1L models on RotoClick plates"><p class="cap">RotoClick Model System — 2U1L models on RotoClick plates</p></div>
-<div class="hg"><div class="hc" onclick="go('cad')"><div class="hn">01</div><h3>Supported CAD</h3><p>exocad, 3Shape and RotoClick Studio</p></div><div class="hc" onclick="go('install')"><div class="hn">02</div><h3>Exocad Libraries</h3><p>Installing the RotoClick libraries</p></div><div class="hc" onclick="go('keyclinic')"><div class="hn">03</div><h3>Key Clinic</h3><p>Digitizing the facebow registration</p></div><div class="hc" onclick="go('artiregister')"><div class="hn">04</div><h3>Key Clinic in Exocad</h3><p>Aligning the scans in Exocad</p></div><div class="hc" onclick="go('keylab')"><div class="hn">05</div><h3>Key Lab</h3><p>Transferring models into the articulator</p></div><div class="hc" onclick="go('kalibrierung')"><div class="hn">06</div><h3>Calibration</h3><p>Adapting to other articulators</p></div><div class="hc" onclick="go('zubehoer')"><div class="hn">07</div><h3>Accessories &amp; Downloads</h3><p>Calibrator, extractor and other files</p></div><div class="hc" onclick="go('kontakt')"><div class="hn">08</div><h3>Contact &amp; Support</h3><p>DENTAG ITALIA SRL — info@dentag-italia.com</p></div></div></div>
+<div class="hg"><div class="hc" onclick="go('cad')"><div class="hn">01</div><h3>Supported CAD</h3><p>exocad, 3Shape and RotoClick Studio</p></div><div class="hc" data-sw="exo" onclick="go('install')"><div class="hn">02</div><h3>Exocad Libraries</h3><p>Installing the RotoClick libraries</p></div><div class="hc" onclick="go('keyclinic')"><div class="hn">03</div><h3>Key Clinic</h3><p>Digitizing the facebow registration</p></div><div class="hc" data-sw="exo" onclick="go('artiregister')"><div class="hn">04</div><h3>Key Clinic in Exocad</h3><p>Aligning the scans in Exocad</p></div><div class="hc" data-sw="rcs" onclick="go('kcstudio')"><div class="hn">05</div><h3>Key Clinic in RotoClick Studio</h3><p>Facebow alignment in RotoClick Studio</p></div><div class="hc" data-sw="exo" onclick="go('keylab')"><div class="hn">06</div><h3>Key Lab in Exocad</h3><p>Transferring models into the articulator</p></div><div class="hc" data-sw="rcs" onclick="go('klstudio')"><div class="hn">07</div><h3>Key Lab in RotoClick Studio</h3><p>Creating models in RotoClick Studio</p></div><div class="hc" onclick="go('kalibrierung')"><div class="hn">08</div><h3>Calibration</h3><p>Adapting to other articulators</p></div><div class="hc" onclick="go('zubehoer')"><div class="hn">09</div><h3>Accessories &amp; Downloads</h3><p>Calibrator, extractor and other files</p></div><div class="hc" onclick="go('kontakt')"><div class="hn">10</div><h3>Contact &amp; Support</h3><p>DENTAG ITALIA SRL — info@dentag-italia.com</p></div></div></div>
 
 <div class="pg" id="p-cad-de"><p class="pr">System</p><h1>Unterstützte CAD</h1><p class="ps">Welche RotoClick-Funktionen mit welcher Software genutzt werden können</p>
 <table class="ctab"><tr><th>Funktion</th><th>exocad</th><th>3Shape</th><th>RotoClick Studio</th></tr><tr><td>Modelle mit Anschluss für die 3D-Basisplatte (Montage und Eingipsen)</td><td><span class="ck y">&#10003;</span></td><td><span class="ck y">&#10003;</span></td><td><span class="ck y">&#10003;</span></td></tr><tr><td>Key Lab mit Kalibrator</td><td><span class="ck y">&#10003;</span></td><td><span class="ck n">&#10005;</span></td><td><span class="ck y">&#10003;</span></td></tr><tr><td>Key Clinic / Gesichtsbogen</td><td><span class="ck y">&#10003;</span></td><td><span class="ck n">&#10005;</span></td><td><span class="ck y">&#10003;</span></td></tr></table>
@@ -494,7 +499,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <p><strong>Mögliche Ursachen:</strong> Scanartefakte, Registriergabel nur teilweise erfasst, Tracking-Verlust, Scandaten nicht bereinigt. <strong>Lösung:</strong> Registrierung erneut durchführen, Meshes überprüfen, Scandaten zuschneiden, Funktion „Bereiche ausschließen" verwenden oder Scan neu aufnehmen.</p>
 
 <div class="dv"></div>
-<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Übersicht</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab</span></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Übersicht</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab in Exocad</span></div>
 </div>
 <div class="pg" id="p-artiregister-it"><p class="pr">Rev.1 — 18/06/2026</p><h1>Key Clinic in Exocad</h1><p class="ps">Allineamento della registrazione Key Clinic in Exocad</p>
 <h2>Introduzione</h2>
@@ -571,7 +576,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <p><strong>Possibili cause:</strong> artefatti di scansione, forchetta acquisita solo parzialmente, perdita di tracking, dati di scansione non puliti. <strong>Soluzione:</strong> ripetere la registrazione, verificare le mesh originali, ritagliare e pulire i dati di scansione, usare la funzione "Escludi aree" o ripetere la scansione.</p>
 
 <div class="dv"></div>
-<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Panoramica</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab</span></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Panoramica</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab in Exocad</span></div>
 </div>
 <div class="pg" id="p-artiregister-en"><p class="pr">Rev.1 — 18/06/2026</p><h1>Key Clinic in Exocad</h1><p class="ps">Aligning the Key Clinic registration in Exocad</p>
 <h2>Introduction</h2>
@@ -648,7 +653,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <p><strong>Possible causes:</strong> scan artifacts, registration fork only partially captured, tracking loss during acquisition, scan data not sufficiently cleaned. <strong>Solution:</strong> redo the registration, check the original meshes, trim and clean the scan data, use the "Exclude areas" function, or rescan if necessary.</p>
 
 <div class="dv"></div>
-<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Overview</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab</span></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Overview</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab in Exocad</span></div>
 </div>
 
 <div class="pg" id="p-kcstudio-de"><p class="pr">Rev.1 — 29/11/2026</p><h1>Key Clinic in RotoClick Studio</h1><p class="ps">Ausrichtung der Kiefer mit dem Gesichtsbogen direkt in RotoClick Studio</p>
@@ -672,9 +677,9 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="fig"><img src="img_194.jpg" loading="lazy" alt="Kiefer in der Position des Gesichtsbogens ausgerichtet"><p class="cap">Kiefer in der Position des Gesichtsbogens ausgerichtet</p></div>
 <p>Weiter geht es mit <strong>Avanti</strong> zur Phase 4 · Modelle erstellen. Alternativ werden mit <em>Scansioni per exocad (STL)</em> Ober- und Unterkiefer-Scan mit der Key-Clinic-Ausrichtung exportiert (nur die Scans, nicht die Modelle).</p>
 <div class="dv"></div>
-<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Übersicht</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab Anleitung</span></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Übersicht</span><span class="pl" onclick="go('klstudio')">&#8594; Key Lab in RotoClick Studio</span></div>
 </div>
-<div class="pg" id="p-keylab-de"><p class="pr">Rev.2 — 28/11/2026</p><h1>Key Lab</h1><p class="ps">Übertragung digitaler Modelle in den physischen Artikulator</p>
+<div class="pg" id="p-keylab-de"><p class="pr">Rev.2 — 28/11/2026</p><h1>Key Lab in Exocad</h1><p class="ps">Übertragung digitaler Modelle in den physischen Artikulator</p>
 <h2>Einleitung</h2>
 <p>RotoClick Key Lab ist ein System zur präzisen Übertragung digitaler CAD-Modelle in den physischen Artikulator, wobei die zuvor im virtuellen Artikulator definierte räumliche Position des Oberkiefers erhalten bleibt.</p>
 <p>Das in den digitalen Exocad-Workflow integrierte System ermöglicht die Erstellung von 3D-Druckmodellen mit speziellen Schnittstellen für eine schnelle, präzise und reproduzierbare Montage im physischen Artikulator. Dank der Übereinstimmung zwischen digitaler Umgebung und analogem Artikulator kann der Techniker die Arbeit sowohl virtuell als auch mechanisch überprüfen.</p>
@@ -770,9 +775,9 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="fig"><img src="img_194.jpg" loading="lazy" alt="Arcate allineate nella posizione dell'arco facciale"><p class="cap">Arcate allineate nella posizione dell'arco facciale</p></div>
 <p>Da qui si prosegue con <strong>Avanti</strong> verso la fase 4 · Crea modelli. In alternativa, con <em>Scansioni per exocad (STL)</em> si esportano le scansioni superiore e inferiore con l'orientamento Key Clinic (solo le scansioni, non i modelli).</p>
 <div class="dv"></div>
-<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Panoramica</span><span class="pl" onclick="go('keylab')">&#8594; Guida Key Lab</span></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Panoramica</span><span class="pl" onclick="go('klstudio')">&#8594; Key Lab in RotoClick Studio</span></div>
 </div>
-<div class="pg" id="p-keylab-it"><p class="pr">Rev.2 — 28/11/2026</p><h1>Key Lab</h1><p class="ps">Trasferimento dei modelli digitali nell'articolatore fisico</p>
+<div class="pg" id="p-keylab-it"><p class="pr">Rev.2 — 28/11/2026</p><h1>Key Lab in Exocad</h1><p class="ps">Trasferimento dei modelli digitali nell'articolatore fisico</p>
 <h2>Introduzione</h2>
 <p>RotoClick Key Lab è un sistema per il trasferimento preciso di modelli CAD digitali nell'articolatore fisico, mantenendo la posizione spaziale del mascellare superiore definita nell'articolatore virtuale.</p>
 <p>Il sistema, integrato nel flusso di lavoro digitale Exocad, consente la creazione di modelli stampati in 3D con interfacce speciali per un montaggio rapido, preciso e riproducibile nell'articolatore fisico. Grazie alla corrispondenza tra ambiente digitale e articolatore analogico, il tecnico può verificare il lavoro sia virtualmente che meccanicamente.</p>
@@ -868,9 +873,9 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="fig"><img src="img_194.jpg" loading="lazy" alt="Arches aligned in the facebow position"><p class="cap">Arches aligned in the facebow position</p></div>
 <p>From here, <strong>Avanti</strong> leads to step 4 · Create models. Alternatively, <em>Scansioni per exocad (STL)</em> exports the upper and lower scans with the Key Clinic orientation (scans only, not the models).</p>
 <div class="dv"></div>
-<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Overview</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab Guide</span></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Overview</span><span class="pl" onclick="go('klstudio')">&#8594; Key Lab in RotoClick Studio</span></div>
 </div>
-<div class="pg" id="p-keylab-en"><p class="pr">Rev.2 — 28/11/2026</p><h1>Key Lab</h1><p class="ps">Transferring digital models into the physical articulator</p>
+<div class="pg" id="p-keylab-en"><p class="pr">Rev.2 — 28/11/2026</p><h1>Key Lab in Exocad</h1><p class="ps">Transferring digital models into the physical articulator</p>
 <h2>Introduction</h2>
 <p>RotoClick Key Lab is a system for the precise transfer of digital CAD models into the physical articulator, while preserving the spatial position of the maxilla previously defined in the virtual articulator.</p>
 <p>Integrated into the digital Exocad workflow, the system enables the creation of 3D-printed models with special interfaces for fast, precise, and reproducible mounting in the physical articulator. Thanks to the correspondence between the digital environment and the analog articulator, the technician can verify the work both virtually and mechanically.</p>
@@ -946,6 +951,46 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Overview</span><span class="pl" onclick="go('kalibrierung')">&#8594; Calibration</span></div>
 </div>
 
+<div class="pg" id="p-klstudio-de"><p class="pr">Rev.1 — 29/11/2026</p><h1>Key Lab in RotoClick Studio</h1><p class="ps">RotoClick-Modelle direkt im Browser erstellen, ohne CAD-Software</p>
+<p>RotoClick Studio führt in vier Phasen durch die Arbeit, sichtbar in der Leiste oben: <strong>1 · Import scansioni</strong> (Scan-Import), <strong>2 · Analisi occlusione</strong> (Okklusionsanalyse), <strong>3 · Articolatore</strong> (Artikulator) und <strong>4 · Crea modelli</strong> (Modelle erstellen). Mit <em>Avanti</em> und <em>Indietro</em> wechselt man die Phase. Die Schaltflächen über der Szene (<em>Superiore</em>, <em>Inferiore</em>, <em>Piano occlusale</em>, <em>Articolatore</em>, <em>Sezione</em>) blenden Elemente ein und aus; <em>Inquadra</em> zentriert die Ansicht. Rechte Maustaste ziehen = drehen, Mausrad = Zoom.</p>
+<h2>Phase 1 — Scan-Import</h2>
+<div class="phase-tag">Phase 1</div>
+<p>Die Intraoralscans <strong>bereits in Okklusion</strong> (STL, PLY oder OBJ) in die Felder <em>Arcata superiore</em> und <em>Arcata inferiore</em> ziehen oder anklicken. Vorher werden festgelegt:</p>
+<ul><li><strong>Nome progetto</strong> (Projektname) — wird erhaben auf die hintere Leiste des Attachments geschrieben, über dem Plattencode (Buchstaben A–Z, Zahlen, Leerzeichen und - . / _).</li><li><strong>Tipo di modello</strong> (Modelltyp) — <em>Modello studio</em> (Studienmodell ohne Stümpfe, Basis Standard oder Ortho), <em>Monconi sfilabili</em> (herausnehmbare Stümpfe: klassisch, mit Schienen oder mit Klick) oder <em>Ditching</em> (Graben um die Präparation). <em>Su impianti</em> ist in Entwicklung.</li><li><strong>Posizione delle scansioni</strong> (Scanposition) — <em>Da scanner</em> (Positionierung im Tool) oder <em>Da exocad</em> (übernimmt die Artikulatorposition). <em>Da 3Shape</em> folgt.</li></ul>
+<div class="fig"><img src="img_195.jpg" loading="lazy" alt="Phase 1: Projektname, Modelltyp, Position und geladene Scans"><p class="cap">Phase 1: Projektname, Modelltyp, Position und geladene Scans</p></div>
+<p><em>Pulizia automatica delle scansioni</em> entfernt lose Fragmente. Mit <em>Carica caso di prova</em> wird ein Beispielfall geladen (mit Intrusionen rechts, ideal zum Testen von Phase 2).</p>
+<h3>Scans zuschneiden</h3>
+<p>Mit <em>Ritaglia superiore</em> / <em>Ritaglia inferiore</em> öffnet sich das Fenster <strong>Ritaglio</strong>: Mit Linksklick werden Punkte um den zu entfernenden Bereich gesetzt (auf dem Modell oder im Leeren), mit Rechtsklick oder Enter wird alles Innere durchgeschnitten. <em>Tieni solo l'interno del contorno</em> behält stattdessen nur das Innere. <em>Togli ultimo punto</em>, <em>Togli frammenti</em> und <em>Annulla taglio</em> helfen beim Korrigieren; <em>Fine</em> schließt das Fenster und der Scan wird automatisch bereinigt.</p>
+<div class="fig"><img src="img_196.jpg" loading="lazy" alt="Zuschneiden des Oberkiefers: Kontur um den zu entfernenden Bereich"><p class="cap">Zuschneiden des Oberkiefers: Kontur um den zu entfernenden Bereich</p></div>
+<h2>Phase 2 — Okklusionsanalyse</h2>
+<div class="phase-tag">Phase 2</div>
+<p>RotoClick Studio berechnet den Abstand zwischen den Kiefern Punkt für Punkt und zeigt maximale Intrusion, Punkte in Intrusion, Kontaktpunkte und den Bisszustand. Die Farben: rot = Intrusion über 0,10 mm, orange = Intrusion 0,02–0,10 mm, grün = Kontakt (−0,02 / +0,05 mm), blau = nahe (0,05–0,20 mm).</p>
+<div class="fig"><img src="img_197.jpg" loading="lazy" alt="Okklusionsanalyse mit den drei Korrekturoptionen"><p class="cap">Okklusionsanalyse mit den drei Korrekturoptionen</p></div>
+<p>Unter <strong>Cosa fare</strong> wählt man:</p>
+<ul><li><em>Lascia com'è</em> — die Scans bleiben unverändert.</li><li><em>Taglia intrusioni</em> — sich durchdringende Flächen werden auf Kontakt zurückgesetzt. Unter <em>Dove togliere materiale</em> wird gewählt: Unterkiefer, Oberkiefer oder je zur Hälfte.</li><li><em>Trova massima intercuspidazione</em> — der Unterkiefer wird als starrer Körper bis zu stabilen Kontakten verschoben, ohne die Scans zu verformen.</li></ul>
+<p>Mit <em>Applica</em> bestätigen; <em>Ripristina originale</em> stellt die ursprünglichen Scans wieder her. Wird der Unterkiefer stark verschoben, weist die Software darauf hin: Dann prüfen, ob die Ausgangsregistrierung plausibel ist.</p>
+<div class="fig"><img src="img_198.jpg" loading="lazy" alt="Nach „Taglia intrusioni": maximale Intrusion von 0,14 auf 0,04 mm reduziert"><p class="cap">Nach „Taglia intrusioni": maximale Intrusion von 0,14 auf 0,04 mm reduziert</p></div>
+<h2>Phase 3 — Artikulator</h2>
+<div class="phase-tag">Phase 3</div>
+<p>Die Scans werden zwischen den Platten positioniert; beide Kiefer bewegen sich immer als ein Block. Unter <strong>Piastre</strong> werden obere und untere Platte gewählt: Die Modellhöhe ergibt sich aus der Kombination (z. B. 1U / 1L = 46,8 mm). Das Panel zeigt Scanhöhe und verfügbaren Platz, Abweichung von der Kiefermitte und Überstand über das Attachment; ragt ein Scan heraus, wird angezeigt, dass er auf der Plattenebene abgeschnitten wird.</p>
+<p>Zum Korrigieren der Position: <em>Allinea al piano occlusale</em>, <em>Sposta</em>, <em>Ruota</em> und die Drehungen <em>90° X / Y / Z</em>. Mit <em>Usa Key Clinic</em> werden die Kiefer mit dem Gesichtsbogen positioniert — siehe Anleitung <span class="pl" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</span>.</p>
+<div class="fig"><img src="img_199.jpg" loading="lazy" alt="Phase 3: Platten 1U / 1L und Positionierung zwischen den Platten"><p class="cap">Phase 3: Platten 1U / 1L und Positionierung zwischen den Platten</p></div>
+<h2>Phase 4 — Modelle erstellen</h2>
+<div class="phase-tag">Phase 4</div>
+<p>Die Basis wird vom Scan bis zur Platte der gewählten Konfiguration berechnet. Die Platten können hier noch geändert werden (z. B. 2U / 1L = 36,3 mm). Die Einstellungen:</p>
+<ul><li><strong>Attachment</strong> — <em>BASE_V7</em> oder <em>DRAIN-HOLES</em>.</li><li><strong>Base</strong> — <em>Standard</em> oder <em>Ortho (Tweed)</em>: eckiger Tweed/ABO-Sockel mit verstellbaren Ebenen (die hellblauen Ebenen ziehen; Start 10 mm unter der Okklusionsebene).</li><li><strong>Riempimento</strong> (Füllung) — <em>Nido d'ape</em> (Wabe), <em>Cavo</em> (hohl) oder <em>Pieno</em> (voll), mit Wand- und Rippenstärke (Zellen 7,55 mm, ausgerichtet an der Wabe des Attachments).</li><li><strong>Monconi sfilabili</strong> — wenn in Phase 1 gewählt: Typ <em>Classico</em>, <em>Con binari</em> oder <em>Con binari click</em>, Setzen der Stümpfe und Präparationsgrenzen.</li><li><strong>Impostazioni avanzate</strong> — Extrusionsachse (automatisch, manuell korrigierbar) und Randglättung (standardmäßig aus: die Oberfläche bleibt identisch mit dem Scan).</li></ul>
+<div class="fig"><img src="img_200.jpg" loading="lazy" alt="Phase 4: Modelleinstellungen vor der Berechnung"><p class="cap">Phase 4: Modelleinstellungen vor der Berechnung</p></div>
+<p>Mit <strong>Calcola modelli</strong> erstellt RotoClick Studio die Modelle und zeigt eine Zusammenfassung mit dem voraussichtlichen Harzvolumen je Modell und eventuellen Korrekturen an den Scanrändern.</p>
+<div class="fig"><img src="img_201.jpg" loading="lazy" alt="Berechnete Modelle 2U / 1L mit Wabenfüllung"><p class="cap">Berechnete Modelle 2U / 1L mit Wabenfüllung</p></div>
+<h3>Stützen für den Druck</h3>
+<p>Unter <em>Supporti per la stampa</em> wird <em>Aggiungi supporti</em> aktiviert: Pins mit Ø 0,6 mm an der Spitze und Ø 1 mm Körper auf den zur Bauplattform parallelen Flächen des Attachments. <em>Solleva</em> stellt die Höhe von 0 bis 5 mm ein (bei 0 liegt das Attachment direkt auf der Plattform); <em>Baseplate sotto l'attacco</em> fügt eine Druckbasis hinzu. Mit Stützen wird das Modell bereits druckfertig ausgerichtet exportiert, Attachment zur Plattform.</p>
+<div class="fig"><img src="img_202.jpg" loading="lazy" alt="Modelle mit Stützen und Baseplate, druckbereit"><p class="cap">Modelle mit Stützen und Baseplate, druckbereit</p></div>
+<h3>Export</h3>
+<p>Mit <strong>Modelli per la stampa (ZIP)</strong> werden die berechneten Modelle heruntergeladen, bereit für die Druckersoftware. <em>Fine</em> schließt den Fall ab.</p>
+<div class="nb"><strong>Tools:</strong> Über die Schaltfläche <em>Tools</em> oben rechts lassen sich die RotoClick-Kalibratoren für den Artikulator, der Probeblock für die Passung der Stümpfe und das personalisierte Nameplate mit Name oder Logo des Labors herunterladen.</div>
+<div class="dv"></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Übersicht</span><span class="pl" onclick="go('kalibrierung')">&#8594; Kalibrierung</span></div>
+</div>
 <div class="pg" id="p-kalibrierung-de"><p class="pr">Rev.2 — 28/11/2026</p><h1>Kalibrierung</h1><p class="ps">Anpassung an andere Artikulatoren und Genauigkeitskontrolle</p>
 <h2>Einleitung</h2>
 <p>Der RotoClick CALIBRATOR ermöglicht die präzise Anpassung des Systems an jeden Artikulator. Die Kalibrierung ist erforderlich wenn die Passgenauigkeit im ARTEX nicht den Anforderungen entspricht, oder wenn ein Nicht-ARTEX-Artikulator verwendet wird.</p>
@@ -980,6 +1025,46 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="dv"></div>
 <div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Übersicht</span><span class="pl" onclick="go('zubehoer')">&#8594; Zubehör &amp; Downloads</span></div>
 </div>
+<div class="pg" id="p-klstudio-it"><p class="pr">Rev.1 — 29/11/2026</p><h1>Key Lab in RotoClick Studio</h1><p class="ps">Creazione dei modelli RotoClick direttamente nel browser, senza software CAD</p>
+<p>RotoClick Studio guida il lavoro in quattro fasi, visibili nella barra in alto: <strong>1 · Import scansioni</strong>, <strong>2 · Analisi occlusione</strong>, <strong>3 · Articolatore</strong> e <strong>4 · Crea modelli</strong>. Si passa da una fase all'altra con <em>Avanti</em> e <em>Indietro</em>. I pulsanti sopra la scena (<em>Superiore</em>, <em>Inferiore</em>, <em>Piano occlusale</em>, <em>Articolatore</em>, <em>Sezione</em>) mostrano o nascondono gli elementi; <em>Inquadra</em> centra la vista. Trascinando col tasto destro si ruota, con la rotellina si fa lo zoom.</p>
+<h2>Fase 1 — Import scansioni</h2>
+<div class="phase-tag">Fase 1</div>
+<p>Caricare le scansioni intraorali <strong>già in occlusione</strong> (STL, PLY o OBJ) trascinandole nei campi <em>Arcata superiore</em> e <em>Arcata inferiore</em> o cliccandoci sopra. Prima di caricarle si impostano:</p>
+<ul><li><strong>Nome progetto</strong> — viene scritto in rilievo sulla barra posteriore dell'attachment, sopra il codice della piastra (lettere A–Z, numeri, spazio e - . / _).</li><li><strong>Tipo di modello</strong> — <em>Modello studio</em> (senza monconi, base standard o Ortho), <em>Monconi sfilabili</em> (classici, con binari o con click) o <em>Ditching</em> (fossa attorno alla preparazione). <em>Su impianti</em> è in sviluppo.</li><li><strong>Posizione delle scansioni</strong> — <em>Da scanner</em> (il posizionamento si fa nel tool) oppure <em>Da exocad</em> (mantiene la posizione dell'articolatore). <em>Da 3Shape</em> è in arrivo.</li></ul>
+<div class="fig"><img src="img_195.jpg" loading="lazy" alt="Fase 1: nome progetto, tipo di modello, posizione e scansioni caricate"><p class="cap">Fase 1: nome progetto, tipo di modello, posizione e scansioni caricate</p></div>
+<p><em>Pulizia automatica delle scansioni</em> elimina i frammenti staccati. Con <em>Carica caso di prova</em> si carica un caso di esempio (con intrusioni sul lato destro, utile per provare la fase 2).</p>
+<h3>Ritagliare le scansioni</h3>
+<p>Con <em>Ritaglia superiore</em> / <em>Ritaglia inferiore</em> si apre la finestra <strong>Ritaglio</strong>: con il clic sinistro si mettono i punti attorno alla zona da eliminare (sul modello o nel vuoto), con il clic destro o Invio si taglia da parte a parte quello che sta dentro. Con <em>Tieni solo l'interno del contorno</em> si fa il contrario. <em>Togli ultimo punto</em>, <em>Togli frammenti</em> e <em>Annulla taglio</em> aiutano a correggere; con <em>Fine</em> si chiude e la scansione viene pulita in automatico.</p>
+<div class="fig"><img src="img_196.jpg" loading="lazy" alt="Ritaglio dell'arcata superiore: contorno attorno alla zona da eliminare"><p class="cap">Ritaglio dell'arcata superiore: contorno attorno alla zona da eliminare</p></div>
+<h2>Fase 2 — Analisi occlusione</h2>
+<div class="phase-tag">Fase 2</div>
+<p>RotoClick Studio calcola la distanza tra le arcate vertice per vertice e mostra intrusione massima, punti in intrusione, punti di contatto e stato del morso. I colori indicano: rosso = intrusione oltre 0,10 mm, arancione = intrusione 0,02–0,10 mm, verde = contatto (−0,02 / +0,05 mm), blu = vicino (0,05–0,20 mm).</p>
+<div class="fig"><img src="img_197.jpg" loading="lazy" alt="Analisi occlusione con le tre opzioni di correzione"><p class="cap">Analisi occlusione con le tre opzioni di correzione</p></div>
+<p>In <strong>Cosa fare</strong> si sceglie:</p>
+<ul><li><em>Lascia com'è</em> — le scansioni restano invariate.</li><li><em>Taglia intrusioni</em> — le superfici che si compenetrano vengono riportate al contatto. In <em>Dove togliere materiale</em> si sceglie arcata inferiore, arcata superiore o metà per arcata.</li><li><em>Trova massima intercuspidazione</em> — la mandibola si sposta come corpo rigido fino a contatti stabili, senza deformare le scansioni.</li></ul>
+<p>Si conferma con <em>Applica</em>; <em>Ripristina originale</em> riporta le scansioni allo stato iniziale. Se la mandibola si sposta molto, il software lo segnala: in quel caso verificare che la registrazione di partenza sia plausibile.</p>
+<div class="fig"><img src="img_198.jpg" loading="lazy" alt="Dopo "Taglia intrusioni": l'intrusione massima è scesa da 0,14 a 0,04 mm"><p class="cap">Dopo "Taglia intrusioni": l'intrusione massima è scesa da 0,14 a 0,04 mm</p></div>
+<h2>Fase 3 — Articolatore</h2>
+<div class="phase-tag">Fase 3</div>
+<p>Le scansioni vengono posizionate tra le piastre; le due arcate si muovono sempre come un blocco unico. In <strong>Piastre</strong> si scelgono la piastra superiore e inferiore: l'altezza del modello è data dalla combinazione (es. 1U / 1L = 46,8 mm). Il pannello mostra altezza della scansione e spazio disponibile, scostamento dal centro dell'arcata e sporgenza oltre l'attachment; se una scansione sporge, viene indicato che sarà tagliata sul piano della piastra.</p>
+<p>Per correggere la posizione: <em>Allinea al piano occlusale</em>, <em>Sposta</em>, <em>Ruota</em> e le rotazioni <em>90° X / Y / Z</em>. Con <em>Usa Key Clinic</em> le arcate vengono posizionate con l'arco facciale — vedi la guida <span class="pl" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</span>.</p>
+<div class="fig"><img src="img_199.jpg" loading="lazy" alt="Fase 3: piastre 1U / 1L e posizionamento tra le piastre"><p class="cap">Fase 3: piastre 1U / 1L e posizionamento tra le piastre</p></div>
+<h2>Fase 4 — Crea modelli</h2>
+<div class="phase-tag">Fase 4</div>
+<p>La base viene calcolata dalla scansione fino alla piastra della configurazione scelta. Le piastre si possono ancora cambiare qui (es. 2U / 1L = 36,3 mm). Le impostazioni:</p>
+<ul><li><strong>Attachment</strong> — <em>BASE_V7</em> o <em>DRAIN-HOLES</em>.</li><li><strong>Base</strong> — <em>Standard</em> oppure <em>Ortho (Tweed)</em>: zoccolo squadrato Tweed/ABO con piani regolabili (trascinare i piani azzurri; partono a 10 mm dal piano occlusale).</li><li><strong>Riempimento</strong> — <em>Nido d'ape</em>, <em>Cavo</em> o <em>Pieno</em>, con spessore parete e spessore nervature (celle da 7,55 mm allineate al nido d'ape dell'attachment).</li><li><strong>Monconi sfilabili</strong> — se scelti nella fase 1: tipo <em>Classico</em>, <em>Con binari</em> o <em>Con binari click</em>, inserimento dei monconi e dei margini.</li><li><strong>Impostazioni avanzate</strong> — asse di estrusione (automatico, correggibile a mano) e levigatura del bordo (spenta di serie: la superficie resta identica alla scansione).</li></ul>
+<div class="fig"><img src="img_200.jpg" loading="lazy" alt="Fase 4: impostazioni dei modelli prima del calcolo"><p class="cap">Fase 4: impostazioni dei modelli prima del calcolo</p></div>
+<p>Con <strong>Calcola modelli</strong> RotoClick Studio genera i modelli e mostra un riepilogo con il volume di resina previsto per ciascun modello e le eventuali correzioni fatte sui bordi della scansione.</p>
+<div class="fig"><img src="img_201.jpg" loading="lazy" alt="Modelli 2U / 1L calcolati con riempimento a nido d'ape"><p class="cap">Modelli 2U / 1L calcolati con riempimento a nido d'ape</p></div>
+<h3>Supporti per la stampa</h3>
+<p>In <em>Supporti per la stampa</em> si attiva <em>Aggiungi supporti</em>: pin Ø 0,6 mm in punta e Ø 1 mm di corpo sulle superfici dell'attacco parallele al piatto. <em>Solleva</em> regola l'altezza da 0 a 5 mm (a 0 l'attacco appoggia direttamente sul piatto); <em>Baseplate sotto l'attacco</em> aggiunge una base di stampa. Con i supporti il modello viene esportato già orientato per la stampa, con l'attacco verso il piatto.</p>
+<div class="fig"><img src="img_202.jpg" loading="lazy" alt="Modelli con supporti e baseplate, pronti per la stampa"><p class="cap">Modelli con supporti e baseplate, pronti per la stampa</p></div>
+<h3>Esportazione</h3>
+<p>Con <strong>Modelli per la stampa (ZIP)</strong> si scaricano i modelli calcolati, pronti per il software della stampante. <em>Fine</em> chiude il caso.</p>
+<div class="nb"><strong>Tools:</strong> dal pulsante <em>Tools</em> in alto a destra si scaricano i calibratori RotoClick per l'articolatore, il blocco di prova per la calzata dei monconi e il nameplate personalizzato con il nome o il logo del laboratorio.</div>
+<div class="dv"></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Panoramica</span><span class="pl" onclick="go('kalibrierung')">&#8594; Calibrazione</span></div>
+</div>
 <div class="pg" id="p-kalibrierung-it"><p class="pr">Rev.2 — 28/11/2026</p><h1>Calibrazione</h1><p class="ps">Adattamento ad altri articolatori e controllo della precisione</p>
 <h2>Introduzione</h2>
 <p>Il RotoClick CALIBRATOR consente di adattare con precisione il sistema a qualsiasi articolatore. La calibrazione è necessaria quando la precisione nell'ARTEX non soddisfa i requisiti, o quando si utilizza un articolatore non-ARTEX.</p>
@@ -1013,6 +1098,46 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="nb"><strong>Nota clinica:</strong> Con un articolatore non-ARTEX viene trasferita esclusivamente l'occlusione. La registrazione dell'arco facciale rimane legata alla geometria ARTEX.<br><br>Questo metodo garantisce piena compatibilità tra articolatori ARTEX e non-ARTEX nello stesso laboratorio.</div>
 <div class="dv"></div>
 <div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Panoramica</span><span class="pl" onclick="go('zubehoer')">&#8594; Accessori &amp; Download</span></div>
+</div>
+<div class="pg" id="p-klstudio-en"><p class="pr">Rev.1 — 29/11/2026</p><h1>Key Lab in RotoClick Studio</h1><p class="ps">Creating RotoClick models directly in the browser, without CAD software</p>
+<p>RotoClick Studio guides the work through four steps, shown in the bar at the top: <strong>1 · Import scansioni</strong> (scan import), <strong>2 · Analisi occlusione</strong> (occlusion analysis), <strong>3 · Articolatore</strong> (articulator) and <strong>4 · Crea modelli</strong> (create models). <em>Avanti</em> and <em>Indietro</em> move between steps. The buttons above the scene (<em>Superiore</em>, <em>Inferiore</em>, <em>Piano occlusale</em>, <em>Articolatore</em>, <em>Sezione</em>) show or hide elements; <em>Inquadra</em> centres the view. Right-drag rotates, the mouse wheel zooms.</p>
+<h2>Step 1 — Scan import</h2>
+<div class="phase-tag">Step 1</div>
+<p>Load the intraoral scans <strong>already in occlusion</strong> (STL, PLY or OBJ) by dragging them onto the <em>Arcata superiore</em> and <em>Arcata inferiore</em> fields or clicking them. Before loading, set:</p>
+<ul><li><strong>Nome progetto</strong> (project name) — embossed on the rear bar of the attachment, above the plate code (letters A–Z, numbers, space and - . / _).</li><li><strong>Tipo di modello</strong> (model type) — <em>Modello studio</em> (study model without dies, standard or Ortho base), <em>Monconi sfilabili</em> (removable dies: classic, with rails or with click) or <em>Ditching</em> (trench around the preparation). <em>Su impianti</em> is in development.</li><li><strong>Posizione delle scansioni</strong> (scan position) — <em>Da scanner</em> (positioned in the tool) or <em>Da exocad</em> (keeps the articulator position). <em>Da 3Shape</em> is coming.</li></ul>
+<div class="fig"><img src="img_195.jpg" loading="lazy" alt="Step 1: project name, model type, position and loaded scans"><p class="cap">Step 1: project name, model type, position and loaded scans</p></div>
+<p><em>Pulizia automatica delle scansioni</em> removes detached fragments. <em>Carica caso di prova</em> loads a sample case (with intrusions on the right side, useful for trying step 2).</p>
+<h3>Trimming the scans</h3>
+<p><em>Ritaglia superiore</em> / <em>Ritaglia inferiore</em> opens the <strong>Ritaglio</strong> window: left-click to place points around the area to remove (on the model or in empty space), right-click or Enter cuts through everything inside. <em>Tieni solo l'interno del contorno</em> keeps only the inside instead. <em>Togli ultimo punto</em>, <em>Togli frammenti</em> and <em>Annulla taglio</em> help to correct; <em>Fine</em> closes the window and the scan is cleaned automatically.</p>
+<div class="fig"><img src="img_196.jpg" loading="lazy" alt="Trimming the upper arch: contour around the area to remove"><p class="cap">Trimming the upper arch: contour around the area to remove</p></div>
+<h2>Step 2 — Occlusion analysis</h2>
+<div class="phase-tag">Step 2</div>
+<p>RotoClick Studio calculates the distance between the arches vertex by vertex and shows maximum intrusion, points in intrusion, contact points and bite status. Colours: red = intrusion over 0.10 mm, orange = intrusion 0.02–0.10 mm, green = contact (−0.02 / +0.05 mm), blue = close (0.05–0.20 mm).</p>
+<div class="fig"><img src="img_197.jpg" loading="lazy" alt="Occlusion analysis with the three correction options"><p class="cap">Occlusion analysis with the three correction options</p></div>
+<p>Under <strong>Cosa fare</strong> choose:</p>
+<ul><li><em>Lascia com'è</em> — the scans remain unchanged.</li><li><em>Taglia intrusioni</em> — interpenetrating surfaces are brought back to contact. Under <em>Dove togliere materiale</em> choose lower arch, upper arch or half per arch.</li><li><em>Trova massima intercuspidazione</em> — the mandible moves as a rigid body until stable contacts are reached, without deforming the scans.</li></ul>
+<p>Confirm with <em>Applica</em>; <em>Ripristina originale</em> restores the original scans. If the mandible moves a lot, the software flags it: in that case check that the original bite registration is plausible.</p>
+<div class="fig"><img src="img_198.jpg" loading="lazy" alt="After "Taglia intrusioni": maximum intrusion reduced from 0.14 to 0.04 mm"><p class="cap">After "Taglia intrusioni": maximum intrusion reduced from 0.14 to 0.04 mm</p></div>
+<h2>Step 3 — Articulator</h2>
+<div class="phase-tag">Step 3</div>
+<p>The scans are positioned between the plates; both arches always move as a single block. Under <strong>Piastre</strong> choose the upper and lower plate: the model height results from the combination (e.g. 1U / 1L = 46.8 mm). The panel shows scan height and available space, offset from the arch centre and overhang beyond the attachment; if a scan protrudes, it is indicated that it will be cut at the plate plane.</p>
+<p>To correct the position: <em>Allinea al piano occlusale</em>, <em>Sposta</em>, <em>Ruota</em> and the <em>90° X / Y / Z</em> rotations. With <em>Usa Key Clinic</em> the arches are positioned with the facebow — see the guide <span class="pl" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</span>.</p>
+<div class="fig"><img src="img_199.jpg" loading="lazy" alt="Step 3: plates 1U / 1L and positioning between the plates"><p class="cap">Step 3: plates 1U / 1L and positioning between the plates</p></div>
+<h2>Step 4 — Create models</h2>
+<div class="phase-tag">Step 4</div>
+<p>The base is calculated from the scan down to the plate of the chosen configuration. The plates can still be changed here (e.g. 2U / 1L = 36.3 mm). Settings:</p>
+<ul><li><strong>Attachment</strong> — <em>BASE_V7</em> or <em>DRAIN-HOLES</em>.</li><li><strong>Base</strong> — <em>Standard</em> or <em>Ortho (Tweed)</em>: squared Tweed/ABO base with adjustable planes (drag the light-blue planes; they start 10 mm from the occlusal plane).</li><li><strong>Riempimento</strong> (infill) — <em>Nido d'ape</em> (honeycomb), <em>Cavo</em> (hollow) or <em>Pieno</em> (solid), with wall and rib thickness (7.55 mm cells aligned to the attachment honeycomb).</li><li><strong>Monconi sfilabili</strong> — if chosen in step 1: type <em>Classico</em>, <em>Con binari</em> or <em>Con binari click</em>, placing the dies and margins.</li><li><strong>Impostazioni avanzate</strong> — extrusion axis (automatic, can be corrected manually) and edge smoothing (off by default: the surface stays identical to the scan).</li></ul>
+<div class="fig"><img src="img_200.jpg" loading="lazy" alt="Step 4: model settings before calculation"><p class="cap">Step 4: model settings before calculation</p></div>
+<p><strong>Calcola modelli</strong> generates the models and shows a summary with the expected resin volume per model and any corrections made at the scan edges.</p>
+<div class="fig"><img src="img_201.jpg" loading="lazy" alt="Calculated 2U / 1L models with honeycomb infill"><p class="cap">Calculated 2U / 1L models with honeycomb infill</p></div>
+<h3>Print supports</h3>
+<p>Under <em>Supporti per la stampa</em>, enable <em>Aggiungi supporti</em>: pins Ø 0.6 mm at the tip and Ø 1 mm body on the attachment surfaces parallel to the build plate. <em>Solleva</em> sets the lift from 0 to 5 mm (at 0 the attachment sits directly on the plate); <em>Baseplate sotto l'attacco</em> adds a print base. With supports, the model is exported already oriented for printing, attachment towards the plate.</p>
+<div class="fig"><img src="img_202.jpg" loading="lazy" alt="Models with supports and baseplate, ready to print"><p class="cap">Models with supports and baseplate, ready to print</p></div>
+<h3>Export</h3>
+<p><strong>Modelli per la stampa (ZIP)</strong> downloads the calculated models, ready for the printer software. <em>Fine</em> closes the case.</p>
+<div class="nb"><strong>Tools:</strong> the <em>Tools</em> button at the top right downloads the RotoClick calibrators for the articulator, the fit test block for removable dies and the personalised nameplate with the lab's name or logo.</div>
+<div class="dv"></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Overview</span><span class="pl" onclick="go('kalibrierung')">&#8594; Calibration</span></div>
 </div>
 <div class="pg" id="p-kalibrierung-en"><p class="pr">Rev.2 — 28/11/2026</p><h1>Calibration</h1><p class="ps">Adapting to other articulators and accuracy control</p>
 <h2>Introduction</h2>
@@ -1110,6 +1235,7 @@ function setLang(l,btn){
   document.getElementById("ni").style.display=l==="it"?"block":"none";
   document.getElementById("nn").style.display=l==="en"?"block":"none";
   go(page);
+  applySw();
 }
 function go(p){
   page=p;
@@ -1124,6 +1250,26 @@ function go(p){
 closeMenuOnNav();
 }
 document.addEventListener("DOMContentLoaded",()=>go("home"));
+const SWL={de:"Nur anzeigen",it:"Mostra solo",en:"Show only"};
+let sw=null;
+try{sw=localStorage.getItem("rc_sw")||null;}catch(e){}
+function applySw(){
+  document.querySelectorAll("[data-sw]").forEach(el=>el.classList.toggle("sw-hide",!!sw&&el.dataset.sw!==sw));
+  document.querySelectorAll(".swb").forEach(b=>b.classList.toggle("active",b.dataset.v===sw));
+  document.querySelectorAll("nav .nsl").forEach(l=>{
+    let n=l.nextElementSibling,vis=false;
+    while(n&&!n.classList.contains("nsl")){ if(!n.classList.contains("sw-hide")) vis=true; n=n.nextElementSibling; }
+    l.classList.toggle("sw-hide",!vis);
+  });
+  const s=document.getElementById("swl"); if(s) s.textContent=SWL[lang]||SWL.de;
+}
+function setSw(v){
+  sw=(sw===v)?null:v;
+  try{ if(sw) localStorage.setItem("rc_sw",sw); else localStorage.removeItem("rc_sw"); }catch(e){}
+  applySw();
+}
+document.addEventListener("DOMContentLoaded",applySw);
+
 
 function toggleMenu(){
   var sb=document.getElementById('sb');
