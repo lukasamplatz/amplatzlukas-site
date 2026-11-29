@@ -105,6 +105,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
       <div class="nsl">Key Clinic</div>
       <button class="ni ns" onclick="go('keyclinic')">Key Clinic Anleitung</button>
       <button class="ni ns" onclick="go('artiregister')">ARTIREGISTER</button>
+      <button class="ni ns" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</button>
       <div class="nsl">Key Lab</div>
       <button class="ni ns" onclick="go('keylab')">Key Lab Anleitung</button>
       <button class="ni ns" onclick="go('kalibrierung')">Kalibrierung</button>
@@ -122,6 +123,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
       <div class="nsl">Key Clinic</div>
       <button class="ni ns" onclick="go('keyclinic')">Guida Key Clinic</button>
       <button class="ni ns" onclick="go('artiregister')">ARTIREGISTER</button>
+      <button class="ni ns" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</button>
       <div class="nsl">Key Lab</div>
       <button class="ni ns" onclick="go('keylab')">Guida Key Lab</button>
       <button class="ni ns" onclick="go('kalibrierung')">Calibrazione</button>
@@ -139,6 +141,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
       <div class="nsl">Key Clinic</div>
       <button class="ni ns" onclick="go('keyclinic')">Key Clinic Guide</button>
       <button class="ni ns" onclick="go('artiregister')">ARTIREGISTER</button>
+      <button class="ni ns" onclick="go('kcstudio')">Key Clinic in RotoClick Studio</button>
       <div class="nsl">Key Lab</div>
       <button class="ni ns" onclick="go('keylab')">Key Lab Guide</button>
       <button class="ni ns" onclick="go('kalibrierung')">Calibration</button>
@@ -170,6 +173,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="phase-tag">Neu</div>
 <p>RotoClick Studio ist die neue Software von Dentag, die direkt im Browser läuft und die RotoClick-Modelle ohne CAD-Software berechnet. Der Zugang erfolgt mit dem Schlüssel aus dem Key Lab oder Key Clinic Kit.</p>
 <a class="dl" href="https://lukasamplatz.github.io/rotoclick-studio/" target="_blank">&#8599; RotoClick Studio öffnen</a>
+<p><span class="pl" onclick="go('kcstudio')">&#8594; Key-Clinic-Ausrichtung in RotoClick Studio</span></p>
 <div class="dv"></div>
 <div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Übersicht</span><span class="pl" onclick="go('install')">&#8594; Bibliotheken installieren</span></div>
 </div>
@@ -205,6 +209,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="phase-tag">Novità</div>
 <p>RotoClick Studio è il nuovo software di Dentag che funziona direttamente nel browser e calcola i modelli RotoClick senza bisogno di un software CAD. Si accede con la chiave inclusa nel kit Key Lab o Key Clinic.</p>
 <a class="dl" href="https://lukasamplatz.github.io/rotoclick-studio/" target="_blank">&#8599; Apri RotoClick Studio</a>
+<p><span class="pl" onclick="go('kcstudio')">&#8594; Allineamento Key Clinic in RotoClick Studio</span></p>
 <div class="dv"></div>
 <div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Panoramica</span><span class="pl" onclick="go('install')">&#8594; Installazione librerie</span></div>
 </div>
@@ -240,6 +245,7 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="phase-tag">New</div>
 <p>RotoClick Studio is Dentag's new software that runs directly in the browser and calculates RotoClick models without any CAD software. Access is granted with the key included in the Key Lab or Key Clinic kit.</p>
 <a class="dl" href="https://lukasamplatz.github.io/rotoclick-studio/" target="_blank">&#8599; Open RotoClick Studio</a>
+<p><span class="pl" onclick="go('kcstudio')">&#8594; Key Clinic alignment in RotoClick Studio</span></p>
 <div class="dv"></div>
 <div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Overview</span><span class="pl" onclick="go('install')">&#8594; Installing the libraries</span></div>
 </div>
@@ -645,6 +651,29 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Overview</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab</span></div>
 </div>
 
+<div class="pg" id="p-kcstudio-de"><p class="pr">Rev.1 — 29/11/2026</p><h1>Key Clinic in RotoClick Studio</h1><p class="ps">Ausrichtung der Kiefer mit dem Gesichtsbogen direkt in RotoClick Studio</p>
+<p>In RotoClick Studio erfolgt die Key-Clinic-Ausrichtung in der Phase <strong>3 · Artikulator</strong>. Mit zwei einfachen 3-Punkt-Matchings werden die Kiefer in die Position des Gesichtsbogens gebracht, in Artikulatorkoordinaten — ohne exocad.</p>
+<h2>Phase 1 — Key Clinic aktivieren und Marker laden</h2>
+<p>In der Artikulator-Phase <strong>Usa Key Clinic</strong> aktivieren, den Markertyp wählen (z. B. STANDARD) und den Marker-Scan laden (<strong>MK</strong>). Bei Bedarf mit <em>Ritaglia scansione marker</em> zuschneiden. Der Scan der Gabel im Mund (<strong>FK</strong>) ist optional.</p>
+<div class="fig"><img src="img_190.jpg" loading="lazy" alt="„Usa Key Clinic" aktiv und Marker-Scan geladen"><p class="cap">„Usa Key Clinic" aktiv und Marker-Scan geladen</p></div>
+<div class="nb"><strong>Zum Üben:</strong> Mit <em>Carica caso di prova Key Clinic</em> wird ein vollständiger Beispielfall geladen.</div>
+<h2>Phase 2 — A · Marker: Marker-Scan → Bibliothek</h2>
+<p>Im Block A auf <strong>3 punti + best-fit</strong> klicken. 3 Punkte auf den Marker-Scan setzen (1 rot, 2 grün, 3 blau), dann <strong>dieselben Punkte in derselben Reihenfolge</strong> auf die Marker-Bibliothek (dunkelgrau). Mit <em>Sposta</em>, <em>Ruota</em> und <em>Affianca</em> lässt sich der Scan zur besseren Sicht verschieben; <em>Togli ultimo punto</em> entfernt den letzten Punkt.</p>
+<div class="fig"><img src="img_191.jpg" loading="lazy" alt="Matching A: dieselben 3 Punkte auf Marker-Scan und Bibliothek"><p class="cap">Matching A: dieselben 3 Punkte auf Marker-Scan und Bibliothek</p></div>
+<p>Nach dem Best-Fit wird Block A grün (✓) und die Software zeigt die mittlere Abweichung der Ausrichtung an.</p>
+<div class="fig"><img src="img_192.jpg" loading="lazy" alt="Marker auf der Bibliothek ausgerichtet — mit Angabe der mittleren Abweichung"><p class="cap">Marker auf der Bibliothek ausgerichtet — mit Angabe der mittleren Abweichung</p></div>
+<h2>Phase 3 — B · Gabel (nur wenn separat)</h2>
+<p>Block B wird nur benötigt, wenn die Gabel separat gescannt wurde: Dann erfolgt dasselbe 3-Punkt-Matching zwischen Gabel-Scan und Marker-Scan.</p>
+<h2>Phase 4 — C · Kiefer: Oberkiefer → Marker-Scan</h2>
+<p>Im Block C auf <strong>3 punti + best-fit</strong> klicken. 3 Punkte auf den Oberkiefer setzen und dann dieselben Punkte in derselben Reihenfolge auf den Marker-Scan (Frontzähne).</p>
+<div class="fig"><img src="img_193.jpg" loading="lazy" alt="Matching C: dieselben 3 Punkte auf Oberkiefer und Marker-Scan"><p class="cap">Matching C: dieselben 3 Punkte auf Oberkiefer und Marker-Scan</p></div>
+<h2>Phase 5 — Kontrolle und nächster Schritt</h2>
+<p>Nach dem Best-Fit befinden sich die Kiefer in der Position des Gesichtsbogens, in Artikulatorkoordinaten, und die Software zeigt die mittlere Abweichung an. Mit <em>Nascondi scansioni KC</em> werden die Key-Clinic-Scans zur Kontrolle ausgeblendet.</p>
+<div class="fig"><img src="img_194.jpg" loading="lazy" alt="Kiefer in der Position des Gesichtsbogens ausgerichtet"><p class="cap">Kiefer in der Position des Gesichtsbogens ausgerichtet</p></div>
+<p>Weiter geht es mit <strong>Avanti</strong> zur Phase 4 · Modelle erstellen. Alternativ werden mit <em>Scansioni per exocad (STL)</em> Ober- und Unterkiefer-Scan mit der Key-Clinic-Ausrichtung exportiert (nur die Scans, nicht die Modelle).</p>
+<div class="dv"></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Übersicht</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab Anleitung</span></div>
+</div>
 <div class="pg" id="p-keylab-de"><p class="pr">Rev.2 — 28/11/2026</p><h1>Key Lab</h1><p class="ps">Übertragung digitaler Modelle in den physischen Artikulator</p>
 <h2>Einleitung</h2>
 <p>RotoClick Key Lab ist ein System zur präzisen Übertragung digitaler CAD-Modelle in den physischen Artikulator, wobei die zuvor im virtuellen Artikulator definierte räumliche Position des Oberkiefers erhalten bleibt.</p>
@@ -720,6 +749,29 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 <div class="dv"></div>
 <div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Übersicht</span><span class="pl" onclick="go('kalibrierung')">&#8594; Kalibrierung</span></div>
 </div>
+<div class="pg" id="p-kcstudio-it"><p class="pr">Rev.1 — 29/11/2026</p><h1>Key Clinic in RotoClick Studio</h1><p class="ps">Allineamento delle arcate con l'arco facciale direttamente in RotoClick Studio</p>
+<p>In RotoClick Studio l'allineamento Key Clinic avviene nella fase <strong>3 · Articolatore</strong>. Con due semplici matching a 3 punti le arcate vengono portate nella posizione dell'arco facciale, nelle coordinate dell'articolatore — senza bisogno di exocad.</p>
+<h2>Fase 1 — Attivare Key Clinic e caricare il marker</h2>
+<p>Nella fase Articolatore spuntare <strong>Usa Key Clinic</strong>, scegliere il tipo di marker (es. STANDARD) e caricare la scansione del marker (<strong>MK</strong>). Se serve, ritagliarla con <em>Ritaglia scansione marker</em>. La scansione della forchetta in bocca (<strong>FK</strong>) è opzionale.</p>
+<div class="fig"><img src="img_190.jpg" loading="lazy" alt=""Usa Key Clinic" attivo e scansione del marker caricata"><p class="cap">"Usa Key Clinic" attivo e scansione del marker caricata</p></div>
+<div class="nb"><strong>Per provare:</strong> con <em>Carica caso di prova Key Clinic</em> si carica un caso di esempio completo per esercitarsi.</div>
+<h2>Fase 2 — A · Marker: scansione marker → libreria</h2>
+<p>Cliccare su <strong>3 punti + best-fit</strong> nel blocco A. Mettere 3 punti sulla scansione del marker (1 rosso, 2 verde, 3 blu), poi <strong>gli stessi punti nello stesso ordine</strong> sulla libreria del marker (grigio scuro). Con <em>Sposta</em>, <em>Ruota</em> e <em>Affianca</em> si avvicina la scansione per vederle meglio; <em>Togli ultimo punto</em> annulla l'ultimo punto messo.</p>
+<div class="fig"><img src="img_191.jpg" loading="lazy" alt="Matching A: gli stessi 3 punti sulla scansione del marker e sulla libreria"><p class="cap">Matching A: gli stessi 3 punti sulla scansione del marker e sulla libreria</p></div>
+<p>Dopo il best-fit il blocco A diventa verde (✓) e il software indica la deviazione media dell'allineamento.</p>
+<div class="fig"><img src="img_192.jpg" loading="lazy" alt="Marker allineato sulla libreria — viene indicata la deviazione media"><p class="cap">Marker allineato sulla libreria — viene indicata la deviazione media</p></div>
+<h2>Fase 3 — B · Forchetta (solo se separata)</h2>
+<p>Il blocco B serve solo se la forchetta è stata scansionata separatamente: in quel caso si fa lo stesso matching a 3 punti tra scansione forchetta e scansione marker.</p>
+<h2>Fase 4 — C · Arcate: arcata superiore → scansione marker</h2>
+<p>Cliccare su <strong>3 punti + best-fit</strong> nel blocco C. Mettere 3 punti sull'arcata superiore e poi gli stessi punti, nello stesso ordine, sulla scansione del marker (denti frontali).</p>
+<div class="fig"><img src="img_193.jpg" loading="lazy" alt="Matching C: gli stessi 3 punti sull'arcata superiore e sulla scansione del marker"><p class="cap">Matching C: gli stessi 3 punti sull'arcata superiore e sulla scansione del marker</p></div>
+<h2>Fase 5 — Controllo e passo successivo</h2>
+<p>Dopo il best-fit le arcate sono nella posizione dell'arco facciale, in coordinate articolatore, e il software indica la deviazione media. Con <em>Nascondi scansioni KC</em> si nascondono le scansioni Key Clinic per controllare il risultato.</p>
+<div class="fig"><img src="img_194.jpg" loading="lazy" alt="Arcate allineate nella posizione dell'arco facciale"><p class="cap">Arcate allineate nella posizione dell'arco facciale</p></div>
+<p>Da qui si prosegue con <strong>Avanti</strong> verso la fase 4 · Crea modelli. In alternativa, con <em>Scansioni per exocad (STL)</em> si esportano le scansioni superiore e inferiore con l'orientamento Key Clinic (solo le scansioni, non i modelli).</p>
+<div class="dv"></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Panoramica</span><span class="pl" onclick="go('keylab')">&#8594; Guida Key Lab</span></div>
+</div>
 <div class="pg" id="p-keylab-it"><p class="pr">Rev.2 — 28/11/2026</p><h1>Key Lab</h1><p class="ps">Trasferimento dei modelli digitali nell'articolatore fisico</p>
 <h2>Introduzione</h2>
 <p>RotoClick Key Lab è un sistema per il trasferimento preciso di modelli CAD digitali nell'articolatore fisico, mantenendo la posizione spaziale del mascellare superiore definita nell'articolatore virtuale.</p>
@@ -794,6 +846,29 @@ ul li::before{content:'\2013';position:absolute;left:0;color:var(--g4)}
 
 <div class="dv"></div>
 <div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Panoramica</span><span class="pl" onclick="go('kalibrierung')">&#8594; Calibrazione</span></div>
+</div>
+<div class="pg" id="p-kcstudio-en"><p class="pr">Rev.1 — 29/11/2026</p><h1>Key Clinic in RotoClick Studio</h1><p class="ps">Aligning the arches with the facebow directly in RotoClick Studio</p>
+<p>In RotoClick Studio, Key Clinic alignment takes place in step <strong>3 · Articulator</strong>. Two simple 3-point matchings bring the arches into the facebow position, in articulator coordinates — no exocad needed.</p>
+<h2>Phase 1 — Enable Key Clinic and load the marker</h2>
+<p>In the Articulator step, tick <strong>Usa Key Clinic</strong>, choose the marker type (e.g. STANDARD) and load the marker scan (<strong>MK</strong>). If needed, trim it with <em>Ritaglia scansione marker</em>. The intraoral fork scan (<strong>FK</strong>) is optional.</p>
+<div class="fig"><img src="img_190.jpg" loading="lazy" alt=""Usa Key Clinic" enabled and marker scan loaded"><p class="cap">"Usa Key Clinic" enabled and marker scan loaded</p></div>
+<div class="nb"><strong>To practise:</strong> <em>Carica caso di prova Key Clinic</em> loads a complete sample case.</div>
+<h2>Phase 2 — A · Marker: marker scan → library</h2>
+<p>Click <strong>3 punti + best-fit</strong> in block A. Place 3 points on the marker scan (1 red, 2 green, 3 blue), then <strong>the same points in the same order</strong> on the marker library (dark grey). <em>Sposta</em>, <em>Ruota</em> and <em>Affianca</em> move the scan for a better view; <em>Togli ultimo punto</em> removes the last point.</p>
+<div class="fig"><img src="img_191.jpg" loading="lazy" alt="Matching A: the same 3 points on the marker scan and the library"><p class="cap">Matching A: the same 3 points on the marker scan and the library</p></div>
+<p>After the best-fit, block A turns green (✓) and the software shows the mean deviation of the alignment.</p>
+<div class="fig"><img src="img_192.jpg" loading="lazy" alt="Marker aligned on the library — with the mean deviation shown"><p class="cap">Marker aligned on the library — with the mean deviation shown</p></div>
+<h2>Phase 3 — B · Fork (only if separate)</h2>
+<p>Block B is only needed if the fork was scanned separately: in that case the same 3-point matching is done between the fork scan and the marker scan.</p>
+<h2>Phase 4 — C · Arches: upper arch → marker scan</h2>
+<p>Click <strong>3 punti + best-fit</strong> in block C. Place 3 points on the upper arch, then the same points in the same order on the marker scan (front teeth).</p>
+<div class="fig"><img src="img_193.jpg" loading="lazy" alt="Matching C: the same 3 points on the upper arch and the marker scan"><p class="cap">Matching C: the same 3 points on the upper arch and the marker scan</p></div>
+<h2>Phase 5 — Check and next step</h2>
+<p>After the best-fit, the arches are in the facebow position, in articulator coordinates, and the software shows the mean deviation. <em>Nascondi scansioni KC</em> hides the Key Clinic scans so the result can be checked.</p>
+<div class="fig"><img src="img_194.jpg" loading="lazy" alt="Arches aligned in the facebow position"><p class="cap">Arches aligned in the facebow position</p></div>
+<p>From here, <strong>Avanti</strong> leads to step 4 · Create models. Alternatively, <em>Scansioni per exocad (STL)</em> exports the upper and lower scans with the Key Clinic orientation (scans only, not the models).</p>
+<div class="dv"></div>
+<div class="pg-nav"><span class="pg-nav-back" onclick="go('home')">&#8592; Overview</span><span class="pl" onclick="go('keylab')">&#8594; Key Lab Guide</span></div>
 </div>
 <div class="pg" id="p-keylab-en"><p class="pr">Rev.2 — 28/11/2026</p><h1>Key Lab</h1><p class="ps">Transferring digital models into the physical articulator</p>
 <h2>Introduction</h2>
